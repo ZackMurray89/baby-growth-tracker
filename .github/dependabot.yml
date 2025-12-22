@@ -1,14 +1,61 @@
 version: 2
 
 updates:
+  # Node/NPM/PNPM Dependencies
   - package-ecosystem: "npm"
     directory: "/"
+    versioning-strategy: increase
     schedule:
       interval: "weekly"
+      day: "monday"
+      time: "03:00"
     open-pull-requests-limit: 10
     labels:
       - dependencies
       - security
+      - automerge
     commit-message:
       prefix: "chore"
-      include: scope
+      include: "scope"
+
+    # Group Updates (Reduces Noise)
+    groups:
+      dev-dependencies:
+        dependency-type: "development"
+      prod-dependencies:
+        dependency-type: "production"
+
+    # Avoid Surprise Breaking Changes
+    ignore:
+      # General
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
+      # TypeScript
+      - dependency-name: "typescript"
+        update-types:
+          - "version-update:semver-major"
+      # ESLint
+      - dependency-name: "eslint*"
+        update-types:
+          - "version-update:semver-major"
+      # General Types
+      - dependency-name: "@types/*"
+        update-types:
+          - "version-update:semver-major"
+      # Prettier
+      - dependency-name: "prettier"
+        update-types:
+          - "version-update:semver-major"
+
+  # GitHub Actions
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "03:00"
+    labels:
+      - dependencies
+      - ci
+      - aitp,erge

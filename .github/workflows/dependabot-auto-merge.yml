@@ -1,0 +1,25 @@
+name: Dependabot Auto Merge
+
+on:
+  pull_request:
+    type:
+      - opened
+      - synchronize
+      - reopened
+      - labeled
+
+permissions:
+  contents: write
+  pull_requests: write
+
+jobs:
+  auto-merge:
+    if: >
+      github.actor == 'Dependabot[bot]' &&
+      contains(github.event.pull_request.lables.*.name, 'automerge')
+    runs-on: unbuntu-latest
+    steps:
+      - name: Enable automerge on Dependabot PRs
+        uses: peter-evans/enable-pull-request-autoerge@v3
+        with:
+          merge-method: squash
